@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Admin</title>
+
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="assets/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="assets/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+      <a class="navbar-brand brand-logo" href="index.html"
+        style="display: flex; align-items: center; text-decoration: none;">
+        <i class="mdi mdi-account-school-outline" style="font-size: 32px; color: purple; margin-right: 6px;"></i>
+        <h1 style="margin: 0; font-size: 28px; color: purple; font-weight: bold;">VoizUp</h1>
+      </a>
+    </div>
+    <div class="navbar-menu-wrapper d-flex align-items-stretch">
+      <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+        <span class="mdi mdi-menu"></span>
+      </button>
+
+      <ul class="navbar-nav navbar-nav-right">
+        <li class="nav-item nav-profile dropdown">
+          <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown">
+            <div class="nav-profile-img">
+              <img src="assets/images/faces/face1.jpg" alt="image">
+              <span class="availability-status online"></span>
+            </div>
+            <div class="nav-profile-text">
+              <p class="mb-1 text-black">David Greymaax</p>
+            </div>
+          </a>
+          <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#">
+              <i class="mdi mdi-logout me-2 text-primary"></i> Signout
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container-fluid page-body-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar sidebar-offcanvas" id="sidebar">
+      <ul class="nav">
+        <li class="nav-item nav-profile">
+          <a href="#" class="nav-link">
+            <div class="nav-profile-image">
+              <img src="assets/images/faces/face1.jpg" alt="profile" />
+              <span class="login-status online"></span>
+            </div>
+            <div class="nav-profile-text d-flex flex-column">
+              <span class="font-weight-bold mb-2">David Grey. H</span>
+              <span class="text-secondary text-small">Project Manager</span>
+            </div>
+            <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html"><span class="menu-title">Dashboard</span><i
+              class="mdi mdi-home menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Addfaculty.html"><span class="menu-title">Add Faculty</span><i
+              class="mdi mdi-account-plus-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Addcourse.html"><span class="menu-title">Add Course</span><i
+              class="mdi mdi-book-edit-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Assigncourse.html"><span class="menu-title">Assign
+              Course</span><i class="mdi mdi-book-open-page-variant-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Addstudents.html"><span class="menu-title">Add Students</span><i
+              class="mdi mdi-account-school menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Approvestudents.html"><span class="menu-title">Approve
+              Students</span><i class="mdi mdi-account-school-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="ManageFaculty.html"><span class="menu-title">Manage
+              Faculty</span><i class="mdi mdi-account-tie menu-icon"></i></a></li>
+
+        <li class="nav-item"><a class="nav-link" href="ManageStudent.html"><span class="menu-title">Manage
+              Students</span><i class="mdi mdi-account-edit menu-icon"></i></a></li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false" aria-controls="charts">
+            <span class="menu-title">Statistics</span>
+            <i class="mdi mdi-chart-bar menu-icon"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+      <!-- Main Panel -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="page-header">
+            <h3 class="page-title">
+              <span class="page-title-icon bg-gradient-primary text-white me-2">
+                <i class="mdi mdi-account-tie"></i>
+              </span>
+              Manage Faculty
+            </h3>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Faculty List</h4>
+              <div class="table-responsive">
+                <table class="table table-striped" id="facultyTable">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Department</th>
+                      <th>Designation</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Fetched dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="d-sm-flex justify-content-center justify-content-sm-between">
+            <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">
+              © 2025 VoizUp Student Feedback System
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/misc.js"></script>
+
+    <!-- Custom Script -->
+    <script>
+      // TEMPORARY SAMPLE DATA (remove this when connecting backend)
+      const sampleData = [
+        { id: 1, name: "Prof. Arifa U.P", email: "arifa@voizup.edu", department: "Computer Science", designation: "Assistant Professor" },
+        { id: 2, name: "Dr. John Mathew", email: "john@voizup.edu", department: "Mathematics", designation: "HOD" },
+        { id: 3, name: "Prof. Neha Das", email: "neha@voizup.edu", department: "Physics", designation: "Lecturer" }
+      ];
+
+      const tbody = document.querySelector("#facultyTable tbody");
+      tbody.innerHTML = sampleData.map(f => `
+        <tr>
+          <td>${f.id}</td>
+          <td>${f.name}</td>
+          <td>${f.email}</td>
+          <td>${f.department}</td>
+          <td>${f.designation}</td>
+          <td>
+            <a href="EditFaculty.html?id=${f.id}" class="btn btn-sm btn-gradient-primary">
+              <i class="mdi mdi-pencil"></i> Edit
+            </a>
+          </td>
+        </tr>
+      `).join("");
+
+      // 🔹 When backend is ready, replace above with:
+      /*
+      fetch('fetch_faculty.php')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.querySelector('#facultyTable tbody');
+          tbody.innerHTML = data.map(faculty => `
+            <tr>
+              <td>${faculty.id}</td>
+              <td>${faculty.name}</td>
+              <td>${faculty.email}</td>
+              <td>${faculty.department}</td>
+              <td>${faculty.designation}</td>
+              <td>
+                <a href="EditFaculty.html?id=${faculty.id}" class="btn btn-sm btn-gradient-primary">
+                  <i class="mdi mdi-pencil"></i> Edit
+                </a>
+              </td>
+            </tr>
+          `).join('');
+        });
+      */
+    </script>
+  </body>
+</html>

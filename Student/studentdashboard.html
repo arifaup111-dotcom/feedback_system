@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Student Dashboard | VoizUp</title>
+
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css" />
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+
+    <style>
+      .navbar .nav-profile-img img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .feedback-section {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .feedback-section label {
+        font-weight: 500;
+        margin-top: 12px;
+      }
+
+      .rating-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+      }
+
+      .rating-group input[type="radio"] {
+        accent-color: #6a1b9a;
+      }
+
+      .page-header h3 {
+        font-weight: 600;
+      }
+
+      .btn-submit {
+        margin-top: 20px;
+      }
+
+      footer.footer {
+        background: #f8f9fa;
+        text-align: center;
+        padding: 12px;
+        border-top: 1px solid #ddd;
+        margin-top: 20px;
+      }
+
+      .rating-label {
+        margin-right: 10px;
+        color: #333;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-scroller">
+      <!-- Navbar -->
+      <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+          <a
+            class="navbar-brand brand-logo"
+            href="#"
+            style="display: flex; align-items: center; text-decoration: none"
+          >
+            <i
+              class="mdi mdi-account-school-outline"
+              style="font-size: 32px; color: purple; margin-right: 6px"
+            ></i>
+            <h1 style="margin: 0; font-size: 28px; color: purple; font-weight: bold">VoizUp</h1>
+          </a>
+        </div>
+
+        <div class="navbar-menu-wrapper d-flex align-items-stretch justify-content-between">
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+              <a class="nav-link d-flex align-items-center" href="#">
+                <div class="nav-profile-img me-2">
+                  <img src="" alt="profile" />
+                </div>
+                <div class="nav-profile-text">
+                  <p class="mb-0 text-black">Arifa</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Sidebar + Main Panel -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+          <ul class="nav">
+            <li class="nav-item nav-profile">
+              <a href="#" class="nav-link">
+                <div class="nav-profile-image">
+                  <img src="assets/images/faces/face2.jpg" alt="profile" />
+                  <span class="login-status online"></span>
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                  <span class="font-weight-bold mb-2">Arifa</span>
+                  <span class="text-secondary text-small">Student</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="nav-item active">
+              <a class="nav-link" href="studentdashboard.html">
+                <span class="menu-title">Submit Feedback</span>
+                <i class="mdi mdi-message-text-outline menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="viewfeedback.html">
+                <span class="menu-title">My Feedback</span>
+                <i class="mdi mdi-history menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="studentprofile.html">
+                <span class="menu-title">Profile</span>
+                <i class="mdi mdi-account menu-icon"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Panel -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-message-text"></i>
+                </span>
+                Submit Feedback
+              </h3>
+            </div>
+
+            <!-- Feedback Form -->
+            <div class="feedback-section">
+              <form>
+                <div class="row">
+                  <div class="col-md-4">
+                    <label>Course</label>
+                    <select class="form-select" required>
+                      <option disabled selected>Select Course</option>
+                      <option>Data Structures</option>
+                      <option>Database Systems</option>
+                      <option>Operating Systems</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label>Semester</label>
+                    <select class="form-select" required>
+                      <option disabled selected>Select Semester</option>
+                      <option>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                      <option>5</option>
+                      <option>6</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label>Faculty</label>
+                    <select class="form-select" required>
+                      <option disabled selected>Select Faculty</option>
+                      <option>Prof. Vaheetha</option>
+                      <option>assis.pr</option>
+                    </select>
+                  </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="rating-block">
+                  <label>Clarity of Teaching</label>
+                  <div class="rating-group">
+                    <label class="rating-label"><input type="radio" name="clarity" value="1"> 1</label>
+                    <label class="rating-label"><input type="radio" name="clarity" value="2"> 2</label>
+                    <label class="rating-label"><input type="radio" name="clarity" value="3"> 3</label>
+                    <label class="rating-label"><input type="radio" name="clarity" value="4"> 4</label>
+                    <label class="rating-label"><input type="radio" name="clarity" value="5"> 5</label>
+                  </div>
+
+                  <label>Interaction with Students</label>
+                  <div class="rating-group">
+                    <label class="rating-label"><input type="radio" name="interaction" value="1"> 1</label>
+                    <label class="rating-label"><input type="radio" name="interaction" value="2"> 2</label>
+                    <label class="rating-label"><input type="radio" name="interaction" value="3"> 3</label>
+                    <label class="rating-label"><input type="radio" name="interaction" value="4"> 4</label>
+                    <label class="rating-label"><input type="radio" name="interaction" value="5"> 5</label>
+                  </div>
+
+                  <label>Subject Knowledge</label>
+                  <div class="rating-group">
+                    <label class="rating-label"><input type="radio" name="knowledge" value="1"> 1</label>
+                    <label class="rating-label"><input type="radio" name="knowledge" value="2"> 2</label>
+                    <label class="rating-label"><input type="radio" name="knowledge" value="3"> 3</label>
+                    <label class="rating-label"><input type="radio" name="knowledge" value="4"> 4</label>
+                    <label class="rating-label"><input type="radio" name="knowledge" value="5"> 5</label>
+                  </div>
+                </div>
+
+                <label>Comments</label>
+                <textarea class="form-control" rows="3" placeholder="Write your feedback here..." required></textarea>
+
+                <button type="submit" class="btn btn-gradient-primary btn-submit">
+                  Submit Feedback
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <span>© 2025 VoizUp Student Module</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/misc.js"></script>
+  </body>
+</html>

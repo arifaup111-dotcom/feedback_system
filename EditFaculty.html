@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Edit Faculty | VoizUp</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+
+    <style>
+      body {
+        background-color: #f5f7ff;
+      }
+      .edit-container {
+        max-width: 600px;
+        background: #fff;
+        padding: 30px;
+        margin: 120px auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .edit-container h3 {
+        color: #6a1b9a;
+        font-weight: 600;
+        margin-bottom: 25px;
+        text-align: center;
+      }
+      .form-label {
+        font-weight: 500;
+        color: #333;
+      }
+      .btn {
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+        <a class="navbar-brand brand-logo" href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+          <i class="mdi mdi-account-school-outline" style="font-size: 32px; color: purple; margin-right: 6px;"></i>
+          <h1 style="margin: 0; font-size: 28px; color: purple; font-weight: bold;">VoizUp</h1>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="edit-container">
+      <h3>Edit Faculty Details</h3>
+      <form id="editForm">
+        <div class="mb-3">
+          <label for="faculty_id" class="form-label">Faculty ID</label>
+          <input type="text" id="faculty_id" class="form-control" readonly disabled />
+        </div>
+
+        <div class="mb-3">
+          <label for="faculty_name" class="form-label">Name</label>
+          <input type="text" id="faculty_name" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="faculty_email" class="form-label">Email</label>
+          <input type="email" id="faculty_email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="faculty_department" class="form-label">Department</label>
+          <input type="text" id="faculty_department" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="faculty_designation" class="form-label">Designation</label>
+          <input type="text" id="faculty_designation" class="form-control" required />
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <button type="submit" class="btn btn-gradient-primary">Save Changes</button>
+          <a href="ManageFaculty.html" class="btn btn-light">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- JS -->
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/misc.js"></script>
+
+    <script>
+      // Get faculty ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const facultyId = urlParams.get("id");
+
+      // Fill the ID field (disabled)
+      document.getElementById("faculty_id").value = facultyId;
+
+      // Fetch existing faculty data
+      fetch(`get_faculty.php?id=${facultyId}`)
+        .then((res) => res.json())
+        .then((faculty) => {
+          document.getElementById("faculty_name").value = faculty.name;
+          document.getElementById("faculty_email").value = faculty.email;
+          document.getElementById("faculty_department").value = faculty.department;
+          document.getElementById("faculty_designation").value = faculty.designation;
+        })
+        .catch(() => {
+          alert("Unable to fetch faculty details.");
+        });
+
+      // Submit updated details
+      document.getElementById("editForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const updatedData = {
+          id: facultyId,
+          name: document.getElementById("faculty_name").value,
+          email: document.getElementById("faculty_email").value,
+          department: document.getElementById("faculty_department").value,
+          designation: document.getElementById("faculty_designation").value,
+        };
+
+        fetch("update_faculty.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedData),
+        })
+          .then((res) => res.text())
+          .then((response) => {
+            alert(response);
+            window.location.href = "ManageFaculty.html";
+          })
+          .catch(() => alert("Error updating faculty."));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+staticfiles/
+
+# If you use environment variables
+.env
+*.env
+
+# Django cache
+*.cache
+cache/
+
+# Migrations (optional, ignore only if you're not committing them)
+# */migrations/
+# !*/migrations/__init__.py
+
+# IDE / Editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Python
+*.py[cod]
+*.so
+*.pyd
+*.pyo
+*.pyd
+*.pdb
+.Python
+pythonenv/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# mypy
+.mypy_cache/
+
+# pytest
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db

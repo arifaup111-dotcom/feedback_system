@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Student Profile | VoizUp</title>
+
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css" />
+    <link rel="stylesheet" href="assets/vendors/ti-icons/css/themify-icons.css" />
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+
+    <style>
+      .navbar .nav-profile-img img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .profile-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .profile-card img {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 4px solid #6a1b9a;
+        margin-bottom: 15px;
+      }
+
+      .profile-card h4 {
+        margin-bottom: 5px;
+        color: #6a1b9a;
+        font-weight: 600;
+      }
+
+      .profile-card p {
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .profile-details {
+        text-align: left;
+        margin-top: 20px;
+      }
+
+      .profile-details label {
+        font-weight: 600;
+        color: #6a1b9a;
+      }
+
+      .edit-btn {
+        margin-top: 20px;
+      }
+
+      footer.footer {
+        background: #f8f9fa;
+        text-align: center;
+        padding: 12px;
+        border-top: 1px solid #ddd;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-scroller">
+      <!-- Navbar -->
+      <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+          <a
+            class="navbar-brand brand-logo"
+            href="#"
+            style="display: flex; align-items: center; text-decoration: none"
+          >
+            <i
+              class="mdi mdi-account-school-outline"
+              style="font-size: 32px; color: purple; margin-right: 6px"
+            ></i>
+            <h1 style="margin: 0; font-size: 28px; color: purple; font-weight: bold">VoizUp</h1>
+          </a>
+        </div>
+
+        <div class="navbar-menu-wrapper d-flex align-items-stretch justify-content-between">
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+              <a class="nav-link d-flex align-items-center" href="#">
+                <div class="nav-profile-img me-2">
+                  <img src="assets/images/faces/face2.jpg" alt="profile" />
+                </div>
+                <div class="nav-profile-text">
+                  <p class="mb-0 text-black">Arifa UP</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Sidebar + Main Panel -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+          <ul class="nav">
+            <li class="nav-item nav-profile">
+              <a href="#" class="nav-link">
+                <div class="nav-profile-image">
+                  <img src="assets/images/faces/face2.jpg" alt="profile" />
+                  <span class="login-status online"></span>
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                  <span class="font-weight-bold mb-2">Arifa UP</span>
+                  <span class="text-secondary text-small">Student</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="studentdashboard.html">
+                <span class="menu-title">Submit Feedback</span>
+                <i class="mdi mdi-message-text-outline menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="viewfeedback.html">
+                <span class="menu-title">My Feedback</span>
+                <i class="mdi mdi-history menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item active">
+              <a class="nav-link" href="studentprofile.html">
+                <span class="menu-title">Profile</span>
+                <i class="mdi mdi-account menu-icon"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Panel -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-account"></i>
+                </span>
+                Student Profile
+              </h3>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+              <img src="assets/images/faces/face2.jpg" alt="Profile" />
+              <h4>Arifa UP</h4>
+              <p>Department of Computer Science</p>
+
+              <div class="profile-details">
+                <p><label>Roll Number:</label> CS2021025</p>
+                <p><label>Email:</label> anjalik2021@gmail.com</p>
+                <p><label>Phone:</label> +91 9876543210</p>
+                <p><label>Semester:</label> 6</p>
+                <p><label>Year of Admission:</label> 2021</p>
+              </div>
+
+              <button class="btn btn-gradient-primary edit-btn">
+                <i class="mdi mdi-pencil-outline"></i> Edit Profile
+              </button>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <span>© 2025 VoizUp Student Module</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/misc.js"></script>
+  </body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Admin</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="assets/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="assets/vendors/font-awesome/css/font-awesome.min.css">
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+  <!-- Layout styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="shortcut icon" href="assets/images/favicon.png" />
+  <style>
+    .content-wrapper .row+.row {
+      margin-top: 0 !important;
+    }
+
+    .grid-margin {
+      margin-bottom: 0 !important;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+      <a class="navbar-brand brand-logo" href="index.html"
+        style="display: flex; align-items: center; text-decoration: none;">
+        <i class="mdi mdi-account-school-outline" style="font-size: 32px; color: purple; margin-right: 6px;"></i>
+        <h1 style="margin: 0; font-size: 28px; color: purple; font-weight: bold;">VoizUp</h1>
+      </a>
+    </div>
+    <div class="navbar-menu-wrapper d-flex align-items-stretch">
+      <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+        <span class="mdi mdi-menu"></span>
+      </button>
+
+      <ul class="navbar-nav navbar-nav-right">
+        <li class="nav-item nav-profile dropdown">
+          <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown">
+            <div class="nav-profile-img">
+              <img src="assets/images/faces/face1.jpg" alt="image">
+              <span class="availability-status online"></span>
+            </div>
+            <div class="nav-profile-text">
+              <p class="mb-1 text-black">David Greymaax</p>
+            </div>
+          </a>
+          <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#">
+              <i class="mdi mdi-logout me-2 text-primary"></i> Signout
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container-fluid page-body-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar sidebar-offcanvas" id="sidebar">
+      <ul class="nav">
+        <li class="nav-item nav-profile">
+          <a href="#" class="nav-link">
+            <div class="nav-profile-image">
+              <img src="assets/images/faces/face1.jpg" alt="profile" />
+              <span class="login-status online"></span>
+            </div>
+            <div class="nav-profile-text d-flex flex-column">
+              <span class="font-weight-bold mb-2">David Grey. H</span>
+              <span class="text-secondary text-small">Project Manager</span>
+            </div>
+            <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html"><span class="menu-title">Dashboard</span><i
+              class="mdi mdi-home menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Addfaculty.html"><span class="menu-title">Add Faculty</span><i
+              class="mdi mdi-account-plus-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Addcourse.html"><span class="menu-title">Add Course</span><i
+              class="mdi mdi-book-edit-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Assigncourse.html"><span class="menu-title">Assign
+              Course</span><i class="mdi mdi-book-open-page-variant-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Addstudents.html"><span class="menu-title">Add Students</span><i
+              class="mdi mdi-account-school menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="Approvestudents.html"><span class="menu-title">Approve
+              Students</span><i class="mdi mdi-account-school-outline menu-icon"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="ManageFaculty.html"><span class="menu-title">Manage
+              Faculty</span><i class="mdi mdi-account-tie menu-icon"></i></a></li>
+
+        <li class="nav-item active"><a class="nav-link" href="ManageStudent.html"><span class="menu-title">Manage
+              Students</span><i class="mdi mdi-account-edit menu-icon"></i></a></li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false" aria-controls="charts">
+            <span class="menu-title">Statistics</span>
+            <i class="mdi mdi-chart-bar menu-icon"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Panel -->
+    <div class="main-panel">
+      <div class="content-wrapper">
+        <div class="page-header">
+          <h3 class="page-title">
+            <span class="page-title-icon bg-gradient-primary text-white me-2">
+              <i class="mdi mdi-account-multiple"></i>
+            </span> Manage Students
+          </h3>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Student List</h4>
+            <div class="table-responsive">
+              <table class="table table-striped" id="studentTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Semester</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Fetched dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Modal -->
+      <div class="modal fade" id="editStudentModal" tabindex="-1" aria-labelledby="editStudentLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form id="editStudentForm">
+              <div class="modal-header bg-gradient-primary text-white">
+                <h5 class="modal-title" id="editStudentLabel">Edit Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="edit_id">
+                <div class="mb-3">
+                  <label class="form-label">Name</label>
+                  <input type="text" id="edit_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" id="edit_email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Course</label>
+                  <input type="text" id="edit_course" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Semester</label>
+                  <select id="edit_semester" class="form-select" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                  </select>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-gradient-primary">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="d-sm-flex justify-content-center justify-content-sm-between">
+          <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">© 2025 VoizUp Student Feedback
+            System</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+  <script src="assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+  <script src="assets/js/off-canvas.js"></script>
+  <script src="assets/js/misc.js"></script>
+
+  <!-- Custom Script -->
+  <script>
+    // Fetch student data from backend
+    fetch('fetch_students.php')
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector('#studentTable tbody');
+        tbody.innerHTML = data.map(student => `
+            <tr>
+              <td>${student.id}</td>
+              <td>${student.name}</td>
+              <td>${student.email}</td>
+              <td>${student.course}</td>
+              <td>${student.semester}</td>
+              <td>
+                <button class="btn btn-sm btn-gradient-primary edit-btn" data-id="${student.id}">
+                  <i class="mdi mdi-pencil"></i> Edit
+                </button>
+              </td>
+            </tr>
+          `).join('');
+      });
+
+    // Open Edit Modal
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.edit-btn')) {
+        const btn = e.target.closest('.edit-btn');
+        const row = btn.closest('tr');
+        document.getElementById('edit_id').value = btn.dataset.id;
+        document.getElementById('edit_name').value = row.children[1].textContent;
+        document.getElementById('edit_email').value = row.children[2].textContent;
+        document.getElementById('edit_course').value = row.children[3].textContent;
+        document.getElementById('edit_semester').value = row.children[4].textContent;
+        new bootstrap.Modal(document.getElementById('editStudentModal')).show();
+      }
+    });
+
+    // Submit Edit Form
+    document.getElementById('editStudentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const updatedData = {
+        id: document.getElementById('edit_id').value,
+        name: document.getElementById('edit_name').value,
+        email: document.getElementById('edit_email').value,
+        course: document.getElementById('edit_course').value,
+        semester: document.getElementById('edit_semester').value
+      };
+
+      fetch('update_student.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedData)
+      })
+        .then(res => res.text())
+        .then(response => {
+          alert(response);
+          location.reload();
+        });
+    });
+  </script>
+</body>
+
+</html>
